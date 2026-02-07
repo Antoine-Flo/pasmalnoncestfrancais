@@ -1,0 +1,39 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ToolCard from "../../components/ToolCard.astro";
+import { SITE_NAME } from "../../config";
+import { getCollection } from "astro:content";
+import { slugify } from "../../utils/slugify";
+
+export async function getStaticPaths() {
+  const tools = await getCollection("tools");
+  const slugs = new Set<string>();
+  for (const tool of tools) {
+    slugs.add(slugify(tool.data.alternativeTo));
+  }
+  return Array.from(slugs).map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const tools = await getCollection("tools");
+const alternatives = tools.filter(
+  (t) => slugify(t.data.alternativeTo) === slug
+);
+const americanToolName = alternatives[0]?.data.alternativeTo ?? slug;
+---
+
+<Layout title={`Alternative à ${americanToolName} - ${SITE_NAME}`}>
+  <h1>Alternatives françaises à {americanToolName}</h1>
+  <ul class="card-list">
+    {alternatives.map((tool) => (
+      <li>
+        <ToolCard
+          title={tool.data.title}
+          slug={tool.slug}
+          description={tool.data.description}
+          url={tool.data.url}
+        />
+      </li>
+    ))}
+  </ul>
+</Layout>

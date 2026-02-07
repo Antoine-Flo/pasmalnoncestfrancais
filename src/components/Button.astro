@@ -1,0 +1,52 @@
+---
+interface Props {
+  href: string;
+  label?: string;
+  variant?: "solid" | "outline";
+}
+const { href, label = "Voir le site", variant = "outline" } = Astro.props;
+import { ExternalLink } from "@lucide/astro";
+---
+
+<a href={href} class={`button button-${variant}`} target="_blank" rel="noopener noreferrer">
+  <ExternalLink size={16} stroke-width={2} />
+  {label}
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
+
+  .button:hover {
+    text-decoration: none;
+  }
+
+  .button-solid {
+    background: var(--primary-500);
+    color: var(--neutral-1000);
+  }
+
+  .button-solid:hover {
+    background: var(--primary-600);
+    color: var(--neutral-1000);
+  }
+
+  .button-outline {
+    background: transparent;
+    color: var(--primary-300);
+    border: 2px solid var(--primary-300);
+  }
+
+  .button-outline:hover {
+    background: var(--primary-100);
+    color: var(--primary-500);
+  }
+</style>

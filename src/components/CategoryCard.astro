@@ -1,0 +1,45 @@
+---
+interface Props {
+  name: string;
+  slug: string;
+  count: number;
+}
+const { name, slug, count } = Astro.props;
+import Card from "./Card.astro";
+import { Mail, Send, MessageCircle, MessageSquare, Search, Cloud, CreditCard, GitBranch, Folder } from "@lucide/astro";
+
+const iconMap: Record<string, typeof Mail> = {
+  mail: Mail,
+  "email-transactionnel": Send,
+  "messagerie-instantanee": MessageCircle,
+  "messagerie-client": MessageSquare,
+  "moteur-de-recherche": Search,
+  "infrastructure-cloud": Cloud,
+  "passerelle-de-paiement": CreditCard,
+  "forge-logicielle": GitBranch,
+};
+const IconComponent = iconMap[slug] ?? Folder;
+---
+
+<Card href={`/categories/${slug}`}>
+  <div class="category-card-content">
+    <IconComponent size={28} class="category-icon" stroke-width={1.5} />
+    <div>
+      <h3>{name}</h3>
+      <p>{count} outil{count > 1 ? "s" : ""}</p>
+    </div>
+  </div>
+</Card>
+
+<style>
+  .category-card-content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .category-icon {
+    flex-shrink: 0;
+    color: var(--primary-500);
+  }
+</style>

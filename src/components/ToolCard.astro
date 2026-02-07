@@ -1,0 +1,88 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  description: string;
+  url: string;
+}
+const { title, slug, description, url } = Astro.props;
+import Button from "./Button.astro";
+---
+
+<div class="tool-card">
+  <span class="tool-card-corner tool-card-corner-tl"></span>
+  <span class="tool-card-corner tool-card-corner-br"></span>
+  <a href={`/outils/${slug}`} class="tool-card-link">
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </a>
+  <div class="tool-card-actions">
+    <Button href={url} />
+  </div>
+</div>
+
+<style>
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: var(--space-lg);
+    background: var(--neutral-1000);
+    border: 1px solid var(--primary-200);
+    border-left: 4px solid var(--primary-500);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .tool-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    margin-bottom: var(--space-md);
+  }
+
+  .tool-card-link:hover {
+    text-decoration: none;
+  }
+
+  .tool-card h3 {
+    color: var(--primary-500);
+    margin-bottom: var(--space-sm);
+  }
+
+  .tool-card p {
+    color: var(--neutral-500);
+    font-size: var(--font-size-sm);
+    margin-bottom: 0;
+  }
+
+  .tool-card-corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: var(--accent-500);
+    border-style: solid;
+    border-width: 0;
+    opacity: 0.4;
+  }
+
+  .tool-card-corner-tl {
+    top: 8px;
+    left: 8px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+
+  .tool-card-corner-br {
+    bottom: 8px;
+    right: 8px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+  }
+
+  .tool-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-md);
+  }
+</style>

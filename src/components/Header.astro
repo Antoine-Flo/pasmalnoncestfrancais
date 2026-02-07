@@ -1,0 +1,41 @@
+---
+import { House, Folder, ArrowRightLeft } from "@lucide/astro";
+---
+
+<header class="header">
+  <nav class="nav">
+    <a href="/"><House size={18} stroke-width={2} /> Accueil</a>
+    <a href="/categories"><Folder size={18} stroke-width={2} /> Catégories</a>
+    <a href="/alternative-a"
+      ><ArrowRightLeft size={18} stroke-width={2} /> Alternative à</a
+    >
+  </nav>
+</header>
+
+<style>
+  .header {
+    background: var(--neutral-1000);
+    border-bottom: 1px solid var(--primary-200);
+  }
+
+  .nav {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-xl);
+    display: flex;
+    gap: var(--space-xl);
+  }
+
+  .nav a {
+    font-weight: 600;
+    font-family: "DM Sans", system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .nav a:hover {
+    color: var(--secondary-500);
+  }
+</style>

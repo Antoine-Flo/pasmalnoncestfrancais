@@ -1,0 +1,72 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ToolCard from "../../components/ToolCard.astro";
+import { SITE_NAME } from "../../config";
+import {
+  Mail,
+  Send,
+  MessageCircle,
+  MessageSquare,
+  Search,
+  Cloud,
+  CreditCard,
+  GitBranch,
+  Folder,
+} from "@lucide/astro";
+import { getCollection } from "astro:content";
+import { slugify } from "../../utils/slugify";
+
+export async function getStaticPaths() {
+  const tools = await getCollection("tools");
+  const categorySlugs = new Set<string>();
+  for (const tool of tools) {
+    categorySlugs.add(slugify(tool.data.category));
+  }
+  return Array.from(categorySlugs).map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const tools = await getCollection("tools");
+const categoryTools = tools.filter((t) => slugify(t.data.category) === slug);
+const categoryName = categoryTools[0]?.data.category ?? slug;
+
+const iconMap: Record<string, typeof Mail> = {
+  mail: Mail,
+  "email-transactionnel": Send,
+  "messagerie-instantanee": MessageCircle,
+  "messagerie-client": MessageSquare,
+  "moteur-de-recherche": Search,
+  "infrastructure-cloud": Cloud,
+  "passerelle-de-paiement": CreditCard,
+  "forge-logicielle": GitBranch,
+};
+const CategoryIcon = iconMap[slug ?? ""] ?? Folder;
+---
+
+<Layout title={`${categoryName} - ${SITE_NAME}`}>
+  <h1 class="page-title-with-icon">
+    <CategoryIcon size={36} stroke-width={1.5} />
+    {categoryName}
+  </h1>
+  <p>Outils français dans cette catégorie :</p>
+  <ul class="card-list">
+    {categoryTools.map((tool) => (
+      <li>
+        <ToolCard
+          title={tool.data.title}
+          slug={tool.slug}
+          description={tool.data.description}
+          url={tool.data.url}
+        />
+      </li>
+    ))}
+  </ul>
+</Layout>
+
+<style>
+  .page-title-with-icon {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+</style>
